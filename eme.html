@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Elegant Resume</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+      min-height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .resume-container {
+      background: #ffffff;
+      max-width: 1000px;
+      width: 100%;
+      box-shadow: 0 25px 80px rgba(34, 139, 34, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(34, 139, 34, 0.1);
+    }
+
+    .resume-container:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 35px 100px rgba(34, 139, 34, 0.25);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2d5a2d 0%, #228b22 50%, #32cd32 100%);
+      padding: 3.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: gentleFloat 20s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+      50% { transform: scale(1.05) rotate(180deg); opacity: 0.6; }
+    }
+
+    .profile-section {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 2rem;
+    }
+
+    .profile-picture-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-picture {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 6px solid #ffffff;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+      position: relative;
+    }
+
+    .profile-picture:hover {
+      transform: scale(1.08) rotate(3deg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      border-color: #90ee90;
+    }
+
+    .profile-picture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .profile-icon {
+      font-size: 4.5rem;
+      opacity: 0.6;
+      color: #228b22;
+    }
+
+    .upload-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(34, 139, 34, 0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .profile-picture:hover .upload-overlay {
+      opacity: 1;
+    }
+
+    .file-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .name {
+      color: #ffffff;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 1rem 0 0.5rem 0;
+      letter-spacing: 1.5px;
+      position: relative;
+      z-index: 2;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .job-title {
+      color: #e8f5e8;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin: 0.5rem 0;
+      position: relative;
+      z-index: 2;
+      letter-spacing: 0.5px;
+    }
+
+    .professional-summary {
+      color: #f0f8f0;
+      font-size: 1.1rem;
+      font-style: italic;
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .content {
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+    }
+
+    .left-column, .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .section {
+      opacity: 0;
+      animation: slideInUp 0.8s ease forwards;
+    }
+
+    .section:nth-child(1) { animation-delay: 0.1s; }
+    .section:nth-child(2) { animation-delay: 0.2s; }
+    .section:nth-child(3) { animation-delay: 0.3s; }
+    .section:nth-child(4) { animation-delay: 0.4s; }
+    .section:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      color: #2d5a2d;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 3px solid #228b22;
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: #32cd32;
+      transition: width 0.4s ease;
+    }
+
+    .section:hover .section-title::after {
+      width: 100%;
+    }
+
+    .contact-info {
+      background: linear-gradient(135deg, #f8fdf8 0%, #f0f8f0 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      border: 1px solid rgba(34, 139, 34, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .contact-info:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(34, 139, 34, 0.15);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      background: #ffffff;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid rgba(34, 139, 34, 0.1);
+    }
+
+    .contact-item:hover {
+      background: #e8f5e8;
+      transform: translateX(8px);
+      box-shadow: 0 5px 15px rgba(34, 139, 34, 0.2);
+    }
+
+    .contact-icon {
+      font-size: 1.4rem;
+      margin-right: 1rem;
+      color: #228b22;
+      width: 24px;
+      text-align: center;
+    }
+
+    .contact-text {
+      color: #2d5a2d;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .skills-section {
+      background: linear-gradient(135deg, #f8fdf8 0%, #f0f8f0 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      border: 1px solid rgba(34, 139, 34, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .skills-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(34, 139, 34, 0.15);
+    }
+
+    .skill-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-name {
+      color: #2d5a2d;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-bar {
+      background: #e8f5e8;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #228b22 0%, #32cd32 100%);
+      border-radius: 4px;
+      transition: width 2s ease;
+      position: relative;
+    }
+
+    .skill-progress::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .experience-item, .education-item {
+      padding: 2rem;
+      background: linear-gradient(135deg, #f8fdf8 0%, #ffffff 100%);
+      border-radius: 15px;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #228b22;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      border: 1px solid rgba(34, 139, 34, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-item::before, .education-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(34, 139, 34, 0.05), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .experience-item:hover::before, .education-item:hover::before {
+      left: 100%;
+    }
+
+    .experience-item:hover, .education-item:hover {
+      transform: translateX(15px);
+      box-shadow: 0 15px 40px rgba(34, 139, 34, 0.2);
+      border-left-color: #32cd32;
+    }
+
+    .item-title {
+      color: #2d5a2d;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-company {
+      color: #228b22;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-date {
+      color: #666;
+      font-size: 0.9rem;
+      font-style: italic;
+      margin-bottom: 1rem;
+      background: #e8f5e8;
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      display: inline-block;
+    }
+
+    .item-description {
+      color: #4a4a4a;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      .header {
+        padding: 2.5rem 1.5rem;
+      }
+
+      .name {
+        font-size: 2.2rem;
+      }
+
+      .job-title {
+        font-size: 1.2rem;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        gap: 2rem;
+      }
+
+      .profile-picture {
+        width: 140px;
+        height: 140px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .content {
+        padding: 1.5rem;
+      }
+
+      .contact-info, .skills-section {
+        padding: 1.5rem;
+      }
+
+      .experience-item, .education-item {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <main class="resume-container">
+   <header class="header">
+    <div class="profile-section">
+     <div class="profile-picture-container">
+      <div class="profile-picture" id="profilePicture">
+       <div class="profile-icon">
+        👤
+       </div>
+       <div class="upload-overlay">
+        Click to Upload
+       </div><input type="file" class="file-input" id="fileInput" accept="image/*">
+      </div>
+     </div>
+    </div>
+    <h1 class="name" id="fullName">Sarah Johnson</h1>
+    <p class="job-title" id="jobTitle">Senior Marketing Manager</p>
+    <p class="professional-summary" id="professionalSummary">Results-driven marketing professional with 8+ years of experience in digital strategy, brand development, and team leadership</p>
+   </header>
+   <div class="content">
+    <div class="left-column">
+     <section class="section">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-info">
+       <div class="contact-item"><span class="contact-icon">📧</span> <span class="contact-text" id="email">sarah.johnson@email.com</span>
+       </div>
+       <div class="contact-item"><span class="contact-icon">📱</span> <span class="contact-text" id="phone">+1 (555) 987-6543</span>
+       </div>
+       <div class="contact-item"><span class="contact-icon">📍</span> <span class="contact-text" id="location">New York, NY</span>
+       </div>
+       <div class="contact-item"><span class="contact-icon">💼</span> <span class="contact-text" id="linkedin">linkedin.com/in/sarahjohnson</span>
+       </div>
+       <div class="contact-item"><span class="contact-icon">🌐</span> <span class="contact-text" id="portfolio">www.sarahjohnson.com</span>
+       </div>
+      </div>
+     </section>
+     <section class="section">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-section">
+       <div class="skill-item">
+        <div class="skill-name">
+         Digital Marketing
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 95%"></div>
+        </div>
+       </div>
+       <div class="skill-item">
+        <div class="skill-name">
+         Brand Strategy
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 90%"></div>
+        </div>
+       </div>
+       <div class="skill-item">
+        <div class="skill-name">
+         Team Leadership
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 88%"></div>
+        </div>
+       </div>
+       <div class="skill-item">
+        <div class="skill-name">
+         Analytics &amp; Data
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 85%"></div>
+        </div>
+       </div>
+       <div class="skill-item">
+        <div class="skill-name">
+         Content Strategy
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 92%"></div>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+    <div class="right-column">
+     <section class="section">
+      <h2 class="section-title">Experience</h2>
+      <div class="experience-item">
+       <h3 class="item-title">Senior Marketing Manager</h3>
+       <p class="item-company">GreenTech Solutions</p>
+       <p class="item-date">March 2020 - Present</p>
+       <p class="item-description">Lead comprehensive marketing strategies for B2B SaaS products, managing a team of 6 marketing professionals. Increased lead generation by 150% and improved conversion rates by 45% through data-driven campaigns and innovative digital strategies.</p>
+      </div>
+      <div class="experience-item">
+       <h3 class="item-title">Marketing Manager</h3>
+       <p class="item-company">Digital Innovations Inc.</p>
+       <p class="item-date">June 2018 - February 2020</p>
+       <p class="item-description">Developed and executed integrated marketing campaigns across multiple channels. Collaborated with product and sales teams to launch 3 successful product lines, resulting in $2M additional revenue.</p>
+      </div>
+      <div class="experience-item">
+       <h3 class="item-title">Digital Marketing Specialist</h3>
+       <p class="item-company">Creative Agency Pro</p>
+       <p class="item-date">January 2016 - May 2018</p>
+       <p class="item-description">Managed social media presence and digital advertising campaigns for 15+ clients. Specialized in content creation, SEO optimization, and performance analytics.</p>
+      </div>
+     </section>
+     <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="education-item">
+       <h3 class="item-title">Master of Business Administration</h3>
+       <p class="item-company">Columbia Business School</p>
+       <p class="item-date">2014 - 2016</p>
+       <p class="item-description">Concentration in Marketing and Strategy. Graduated Magna Cum Laude with a 3.8 GPA. Active member of the Marketing Club and Student Government.</p>
+      </div>
+      <div class="education-item">
+       <h3 class="item-title">Bachelor of Arts in Communications</h3>
+       <p class="item-company">New York University</p>
+       <p class="item-date">2010 - 2014</p>
+       <p class="item-description">Minor in Business Administration. Dean's List for 6 consecutive semesters. Led the university's digital marketing campaign for student recruitment.</p>
+      </div>
+     </section>
+    </div>
+   </div>
+  </main>
+  <script>
+    const defaultConfig = {
+      full_name: "Sarah Johnson",
+      job_title: "Senior Marketing Manager",
+      professional_summary: "Results-driven marketing professional with 8+ years of experience in digital strategy, brand development, and team leadership",
+      email: "sarah.johnson@email.com",
+      phone: "+1 (555) 987-6543",
+      location: "New York, NY",
+      linkedin: "linkedin.com/in/sarahjohnson",
+      portfolio: "www.sarahjohnson.com",
+      background_color: "#e8f5e8",
+      surface_color: "#f0f8f0",
+      text_color: "#2d5a2d",
+      primary_action: "#228b22",
+      secondary_action: "#32cd32"
+    };
+
+    let config = { ...defaultConfig };
+
+    // File upload functionality
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const profilePicture = document.getElementById('profilePicture');
+          profilePicture.innerHTML = `
+            <img src="${e.target.result}" alt="Profile Picture">
+            <div class="upload-overlay">Change Photo</div>
+            <input type="file" class="file-input" id="fileInput" accept="image/*">
+          `;
+          
+          // Re-attach event listener to new input
+          document.getElementById('fileInput').addEventListener('change', arguments.callee);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    async function onConfigChange(newConfig) {
+      config = { ...config, ...newConfig };
+
+      // Update text content
+      document.getElementById('fullName').textContent = config.full_name || defaultConfig.full_name;
+      document.getElementById('jobTitle').textContent = config.job_title || defaultConfig.job_title;
+      document.getElementById('professionalSummary').textContent = config.professional_summary || defaultConfig.professional_summary;
+      document.getElementById('email').textContent = config.email || defaultConfig.email;
+      document.getElementById('phone').textContent = config.phone || defaultConfig.phone;
+      document.getElementById('location').textContent = config.location || defaultConfig.location;
+      document.getElementById('linkedin').textContent = config.linkedin || defaultConfig.linkedin;
+      document.getElementById('portfolio').textContent = config.portfolio || defaultConfig.portfolio;
+
+      // Update colors
+      document.body.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, ${config.surface_color || defaultConfig.surface_color} 100%)`;
+      
+      const header = document.querySelector('.header');
+      header.style.background = `linear-gradient(135deg, ${config.text_color || defaultConfig.text_color} 0%, ${config.primary_action || defaultConfig.primary_action} 50%, ${config.secondary_action || defaultConfig.secondary_action} 100%)`;
+
+      const sectionTitles = document.querySelectorAll('.section-title');
+      sectionTitles.forEach(title => {
+        title.style.color = config.text_color || defaultConfig.text_color;
+        title.style.borderBottomColor = config.primary_action || defaultConfig.primary_action;
+      });
+
+      const contactIcons = document.querySelectorAll('.contact-icon');
+      contactIcons.forEach(icon => {
+        icon.style.color = config.primary_action || defaultConfig.primary_action;
+      });
+
+      const skillProgress = document.querySelectorAll('.skill-progress');
+      skillProgress.forEach(progress => {
+        progress.style.background = `linear-gradient(90deg, ${config.primary_action || defaultConfig.primary_action} 0%, ${config.secondary_action || defaultConfig.secondary_action} 100%)`;
+      });
+
+      const experienceItems = document.querySelectorAll('.experience-item, .education-item');
+      experienceItems.forEach(item => {
+        item.style.borderLeftColor = config.primary_action || defaultConfig.primary_action;
+      });
+
+      const itemCompanies = document.querySelectorAll('.item-company');
+      itemCompanies.forEach(company => {
+        company.style.color = config.primary_action || defaultConfig.primary_action;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.primary_action || defaultConfig.primary_action,
+            set: (value) => {
+              config.primary_action = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_action: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_action || defaultConfig.secondary_action,
+            set: (value) => {
+              config.secondary_action = value;
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_action: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["full_name", config.full_name || defaultConfig.full_name],
+        ["job_title", config.job_title || defaultConfig.job_title],
+        ["professional_summary", config.professional_summary || defaultConfig.professional_summary],
+        ["email", config.email || defaultConfig.email],
+        ["phone", config.phone || defaultConfig.phone],
+        ["location", config.location || defaultConfig.location],
+        ["linkedin", config.linkedin || defaultConfig.linkedin],
+        ["portfolio", config.portfolio || defaultConfig.portfolio]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Animate skill bars on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const skillBars = document.querySelectorAll('.skill-progress');
+        skillBars.forEach((bar, index) => {
+          setTimeout(() => {
+            bar.style.width = bar.style.width;
+          }, index * 200);
+        });
+      }, 1000);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99daf7ea92b76e8c',t:'MTc2MzAwMjI5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
